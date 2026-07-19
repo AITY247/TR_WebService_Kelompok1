@@ -43,13 +43,14 @@ public class UserController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // 4. PUT /users/{id} (Update Data User)
+    // 4. PUT /users/{id} (Update Data User Password)
     @PutMapping("/{id}")
     public ResponseEntity<User> updateUser(@PathVariable Long id, @RequestBody User userDetails) {
         return userRepository.findById(id)
                 .map(user -> {
                     user.setName(userDetails.getName());
                     user.setEmail(userDetails.getEmail());
+                    user.setPassword(userDetails.getPassword()); // <-- Tambahkan baris ini
                     User updatedUser = userRepository.save(user);
                     return ResponseEntity.ok(updatedUser);
                 })
