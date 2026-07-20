@@ -58,6 +58,8 @@
 			<optional>true</optional>
 		</dependency>
 
+
+
 				<!-- JWT -->
 		<dependency>
 			<groupId>io.jsonwebtoken</groupId>
