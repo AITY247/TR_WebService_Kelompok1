@@ -2,13 +2,12 @@ package com.example.product_service.service;
 
 import java.util.List;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import com.example.product_service.dto.ProductRequest;
 import com.example.product_service.model.Product;
 import com.example.product_service.repository.ProductRepository;
+import com.example.product_service.exception.ResourceNotFoundException;
 
 @Service
 public class ProductService {
@@ -30,7 +29,7 @@ public class ProductService {
 
     public Product getById(String id) {
         return productRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + id));
     }
 
     public Product update(String id, ProductRequest request) {
@@ -51,7 +50,7 @@ public class ProductService {
     public void deleteById(String id) {
         // Ensure existence to comply with spec
         if (!productRepository.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found with id: " + id);
+            throw new ResourceNotFoundException("Product not found with id:" + id);
         }
         productRepository.deleteById(id);
     }
@@ -66,8 +65,6 @@ public class ProductService {
                 request.getStock(),
                 request.getVariants(),
                 request.getAddonsAvailable(),
-                request.getIsAvailable()
-        );
+                request.getIsAvailable());
     }
 }
-
