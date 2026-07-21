@@ -50,7 +50,7 @@ public class UserController {
                 .map(user -> {
                     user.setName(userDetails.getName());
                     user.setEmail(userDetails.getEmail());
-                    user.setPassword(userDetails.getPassword()); // <-- Tambahkan baris ini
+                    user.setPassword(userDetails.getPassword());
                     User updatedUser = userRepository.save(user);
                     return ResponseEntity.ok(updatedUser);
                 })
