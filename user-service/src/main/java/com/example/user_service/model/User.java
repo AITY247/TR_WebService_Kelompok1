@@ -16,7 +16,7 @@ public class User {
 
     private String name;
     private String email;
-    private String password; // <-- Tambahkan ini
+    private String password;
 
     // Constructor Kosong
     public User() {}
